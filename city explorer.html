@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City Explorer App</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f9; margin: 0; }
+    header { background: #4CAF50; color: white; padding: 15px; text-align: center; }
+    .container { padding: 20px; }
+    input, select, button { padding: 10px; margin: 5px; }
+    .section { margin-top: 20px; padding: 15px; background: white; border-radius: 8px; }
+    iframe { width: 100%; height: 300px; border: none; border-radius: 8px; }
+    a { color: #4CAF50; text-decoration: none; }
+    #loginForm { text-align: center; margin-top: 50px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌆 City Explorer App</h1>
+    <p>Discover attractions, weather, restaurants, and more!</p>
+  </header>
+
+  <!-- Login Form -->
+  <div id="loginForm">
+    <h2>🔑 Login</h2>
+    <input type="text" id="loginId" placeholder="Enter Login ID"><br>
+    <input type="password" id="password" placeholder="Enter Password"><br>
+    <button onclick="login()">Login</button>
+  </div>
+
+  <!-- Main App (hidden until login) -->
+  <div id="app" class="container" style="display:none;">
+    <label for="citySelect">Choose a city:</label>
+    <select id="citySelect">
+      <option value="">-- Select a city --</option>
+    </select>
+    <button onclick="exploreCity()">Explore</button>
+    <div id="results"></div>
+  </div>
+
+  <script>
+    // Example dynamic city list (could be loaded from API or JSON file)
+    const cities = [
+      "New York", "London", "Paris", "Tokyo", "Sydney", 
+      "Dubai", "Singapore", "Rome", "Berlin", "Toronto",
+      "Los Angeles", "Hong Kong", "Bangkok", "Barcelona",
+      "Chennai", "Mumbai", "Delhi"
+    ];
+
+    // Populate dropdown dynamically
+    function loadCities() {
+      const citySelect = document.getElementById('citySelect');
+      cities.forEach(city => {
+        const option = document.createElement('option');
+        option.value = city;
+        option.textContent = city;
+        citySelect.appendChild(option);
+      });
+    }
+
+    function login() {
+      const loginId = document.getElementById('loginId').value;
+      const password = document.getElementById('password').value;
+
+      if (loginId === "kowsi" && password === "123") {
+        document.getElementById('loginForm').style.display = "none";
+        document.getElementById('app').style.display = "block";
+        loadCities(); // load cities once login is successful
+      } else {
+        alert("Invalid Login ID or Password!");
+      }
+    }
+
+    function exploreCity() {
+      const city = document.getElementById('citySelect').value;
+      if (!city) return alert("Please select a city!");
+
+      const results = document.getElementById('results');
+      results.innerHTML = `
+        <div class="section">
+          <h2>🗺️ Map of ${city}</h2>
+          <iframe src="https://www.google.com/maps?q=${city}&output=embed"></iframe>
+        </div>
+        <div class="section">
+          <h2>🌦️ Weather in ${city}</h2>
+          <p><a href="https://www.google.com/search?q=${city}+weather" target="_blank">Check latest weather here</a></p>
+        </div>
+        <div class="section">
+          <h2>🏛️ Attractions in ${city}</h2>
+          <p><a href="https://www.google.com/search?q=${city}+tourist+attractions" target="_blank">See attractions</a></p>
+        </div>
+        <div class="section">
+          <h2>🍽️ Restaurants in ${city}</h2>
+          <p><a href="https://www.google.com/search?q=${city}+restaurants" target="_blank">Find restaurants</a></p>
+        </div>
+        <div class="section">
+          <h2>📰 Latest News in ${city}</h2>
+          <p><a href="https://news.google.com/search?q=${city}" target="_blank">Read city news</a></p>
+        </div>
+        <div class="section">
+          <h2>🚆 Transport in ${city}</h2>
+          <p><a href="https://www.google.com/maps/search/public+transport+in+${city}" target="_blank">View transport options</a></p>
+        </div>
+        <div class="section">
+          <h2>🏨 Hotels in ${city}</h2>
+          <p><a href="https://www.google.com/search?q=${city}+hotels" target="_blank">Browse hotels</a></p>
+        </div>
+        <div class="section">
+          <h2>📚 Quick Facts</h2>
+          <p><a href="https://en.wikipedia.org/wiki/${city.replace(/\s+/g,'_')}" target="_blank">Read Wikipedia summary</a></p>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
